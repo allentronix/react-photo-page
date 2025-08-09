@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&display=swap');
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: #ede7db;
+    color: #ffffff;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.main-header .logo{
+    text-decoration: none;
+}
+.main-header a h1 {
+    font-family: Harmond;
+    color: #1c1b19;
+}
+.main-header p{
+    font-family: 'Krona One', serif;
+    font-size: x-small;
+    opacity: 0.5;
+    color: #1c1b19;
+}
+
+.contact{
+    font-family: 'Krona One', serif;
+    text-decoration: none;
+    color: #1c1b19;
+    font-size: smaller;
+    opacity: 0.6;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* 200px + 20% */
+  gap: 20px;
+  padding: 20px;
+  margin-left: 250px;
+    padding-bottom: 40px; /* MUST match footer height + padding */
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  cursor: zoom-out;
+}
+
+.lightbox-content {
+  position: relative;
+}
+
+.lightbox img {
+  max-width: 90vw;   /* 90% of the viewport width */
+  max-height: 90vh;  /* 90% of the viewport height */
+  width: auto;
+  height: auto;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+.lightbox img:hover {
+  transform: scale(1.02);
+}
+.nav-button {
+  position: absolute;
+  top: 50%;
+  /* transform: translateY(-50%); */
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  padding: 0 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-left {
+    transform: translate(-100%, -50%);
+}
+
+.nav-right {
+    transform: translate(100%, 50%);
+    right: 0;
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.footer {
+  position: fixed;
+  left: 250px; /* Align with sidebar */
+  bottom: 0;
+  width: calc(100% - 250px); /* Full width minus sidebar */
+  padding: 8px 0; /* Increased vertical padding */
+  background: white;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Stronger top shadow */
+  text-align: center;
+  font-size: 12px;
+  z-index: 100; /* Higher than all content */
+}
+
+.footer p {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #8e8e8e;
+  margin: 0; /* Remove default paragraph margins */
+}
+
+/* ✅ One column layout below 769px */
+@media (max-width: 768px) {
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #ede7db;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-sizing: border-box;
+    z-index: 1000;
+  }
+
+  .main-header a h1 {
+    font-size: 1rem;
+    margin: 0;
+    color: #1c1b19;
+  }
+
+  .main-header p {
+    display: none; /* hide tagline to save space */
+  }
+
+  .gallery {
+    margin-left: 0;
+    margin-top: 60px; /* push down to avoid overlapping the header */
+    padding: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .nav-button {
+    display: none; /* Hide arrows */
+  }
+
+  .footer {
+    width: 100%;
+    left: 0;
+  }
+}
+
+/* ✅ Larger image size on large screens */
+@media (min-width: 1200px) {
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+@font-face {
+    font-family: 'Harmond';
+    src: url('./assets/Harmond/Harmond-SemBdItaCond.otf') format('opentype');
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'Harmond';
+    src: url('./assets/Harmond/Harmond-ExtBdItaExp.otf') format('opentype');
+    font-weight: 700;
+}
+
+*{
+    font-family: Harmond, 'Arial Narrow Bold', sans-serif;
+}
